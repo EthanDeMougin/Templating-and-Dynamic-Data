@@ -1,8 +1,18 @@
 from django.urls import path
 from . import views
 from django.shortcuts import render, get_object_or_404
+from django.urls import path, include
+from django.contrib import admin
+
+from django.contrib.auth import views
 
 Post.objects.get(pk=pk)
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('accounts/login/', views.LoginView.as_view(), name='login'),
+    path('', include('blog.urls')),
+]
 
 urlpatterns = [
     path('', views.post_list, name='post_list'),
